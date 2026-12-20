@@ -9,6 +9,8 @@ htmlUnescape | truncate 160 }} {{ else }} {{ $description =
 
 <title>{{ $title }}</title>
 
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
 {{ with $description }}
 <meta name="description" content="{{ . }}" />
 {{ end }}

@@ -136,3 +136,7 @@ Thal does not include analytics, tracking scripts, external fonts, or third-part
 ## License
 
 Thal is released under the MIT License. See [LICENSE](LICENSE).
+
+## Third-party assets
+
+The favicon uses the [Leafy Green icon](https://lucide.dev/icons/leafy-green) from [Lucide](https://lucide.dev/), licensed under the ISC License. See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) for the licence notice.
