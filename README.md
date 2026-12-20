@@ -33,7 +33,7 @@ Thal is a simple, lightweight Hugo theme for personal websites and blogs. It foc
 Clone the repository into your Hugo site's themes directory:
 
 ```bash
-git clone https://github.com/habitant5830/thal.git themes/thal
+git clone https://github.com/habitant5830/thal-hugo-theme.git themes/thal
 ```
 
 Set the theme in your Hugo configuration:
