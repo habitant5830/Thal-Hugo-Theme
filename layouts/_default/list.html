@@ -1,0 +1,80 @@
+{{ define "main" }}
+<section class="blog-page h-feed">
+  <header class="page-heading">
+    <h1 class="p-name">{{ .Title }}</h1>
+
+    {{ with .Description }}
+    <p>{{ . }}</p>
+    {{ end }} {{ .Content }}
+  </header>
+
+  {{ $section := .Section }} {{ $searchPages := where .Site.RegularPages
+  "Section" $section }} {{ $searchIndex := slice }} {{ range $searchPages }} {{
+  $description := .Description }} {{ if not $description }} {{ $description =
+  .Summary | plainify | htmlUnescape }} {{ end }} {{ $searchIndex = $searchIndex
+  | append (dict "title" .LinkTitle "url" .RelPermalink "description"
+  $description "content" .Plain "date" (.Date.Format "January 2, 2006") ) }} {{
+  end }}
+
+  <div class="blog-search">
+    <label for="blog-search-input">Search articles</label>
+    <input
+      type="search"
+      id="blog-search-input"
+      placeholder="Search titles and content..."
+      autocomplete="off"
+    />
+  </div>
+
+  <script type="application/json" id="search-index">
+    {{ $searchIndex | jsonify | safeJS }}
+  </script>
+
+  <p
+    id="search-status"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+  ></p>
+
+  <div id="search-results" class="search-results" hidden></div>
+
+  {{ $pages := .Pages.ByDate.Reverse }} {{ $paginator := .Paginate $pages }}
+
+  <div class="post-list">
+    {{ range $paginator.Pages }}
+    <article class="post-entry h-entry">
+      <h2>
+        <a class="p-name u-url" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      </h2>
+
+      <div class="post-meta">
+        <time
+          class="dt-published"
+          datetime="{{ .Date.Format `2006-01-02T15:04:05Z07:00` }}"
+        >
+          {{ .Date.Format "January 2, 2006" }}
+        </time>
+        <span>{{ .ReadingTime }} min read</span>
+      </div>
+
+      <div class="p-summary">{{ .Summary | plainify | htmlUnescape }}</div>
+      <a class="read-more" href="{{ .RelPermalink }}">Read more →</a>
+    </article>
+    {{ else }}
+    <p>No articles published yet.</p>
+    {{ end }}
+  </div>
+
+  {{ if gt $paginator.TotalPages 1 }}
+  <nav class="pagination" aria-label="Pagination">
+    {{ with $paginator.Prev }}
+    <a href="{{ .URL }}">← Newer posts</a>
+    {{ end }} {{ with $paginator.Next }}
+    <a href="{{ .URL }}">Older posts →</a>
+    {{ end }}
+  </nav>
+  {{ end }}
+</section>
+{{ end }}

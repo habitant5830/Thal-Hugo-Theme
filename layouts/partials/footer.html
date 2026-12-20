@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  {{ with .Site.Params.author }}
+  <div class="h-card">
+    <a class="p-name u-url" href="{{ $.Site.Home.Permalink }}">{{ . }}</a>
+    {{ partial "social-links.html" $ }}
+  </div>
+  {{ end }}
+
+  <p>&copy; {{ now.Year }} {{ .Site.Title }}</p>
+
+  <p>Powered by <a href="https://gohugo.io/">Hugo</a>.</p>
+</footer>

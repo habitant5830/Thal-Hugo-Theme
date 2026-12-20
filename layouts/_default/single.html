@@ -1,0 +1,114 @@
+{{ define "main" }}
+<article class="single-page h-entry">
+  {{ with $.Site.Params.author }}
+  <span class="p-author h-card">
+    <a class="p-name u-url" href="{{ $.Site.Home.Permalink }}">{{ . }}</a>
+  </span>
+  {{ end }}
+
+  <header class="article-header">
+    <h1 class="p-name">{{ .Title }}</h1>
+
+    {{ with .Description }}
+    <p class="article-description p-summary">{{ . }}</p>
+    {{ end }}
+
+    <div class="post-meta">
+      <time
+        class="dt-published"
+        datetime="{{ $.Date.Format `2006-01-02T15:04:05Z07:00` }}"
+      >
+        {{ .Date.Format "January 2, 2006" }}
+      </time>
+
+      <span>{{ .ReadingTime }} min read</span>
+    </div>
+  </header>
+
+  {{ $page := . }} {{ with $page.Fragments }} {{ with .Headings }}
+  <aside class="table-of-contents" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary>On this page</summary>
+      {{ $page.TableOfContents }}
+    </details>
+  </aside>
+  {{ end }} {{ end }}
+
+  <div class="article-content e-content">{{ .Content }}</div>
+
+  {{ with .Params.series }} {{ $seriesName := . }} {{ $seriesPages := where
+  $.Site.RegularPages "Params.series" $seriesName }} {{ $seriesPages = sort
+  $seriesPages "Date" "asc" }} {{ if gt (len $seriesPages) 1 }}
+  <section class="article-series" aria-labelledby="series-title">
+    <h2 id="series-title">Part of: {{ $seriesName }}</h2>
+
+    <ol>
+      {{ range $seriesPages }} {{ if eq .Permalink $.Permalink }}
+      <li aria-current="page">
+        <span>{{ .LinkTitle }} (current article)</span>
+      </li>
+      {{ else }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      </li>
+      {{ end }} {{ end }}
+    </ol>
+  </section>
+  {{ end }} {{ end }} {{ $related := slice }} {{ range .GetTerms "tags" }} {{
+  range .Pages }} {{ if and (ne .Permalink $.Permalink) (not (in $related .)) }}
+  {{ $related = $related | append . }} {{ end }} {{ end }} {{ end }} {{ if not
+  $related }} {{ range .GetTerms "categories" }} {{ range .Pages }} {{ if and
+  (ne .Permalink $.Permalink) (not (in $related .)) }} {{ $related = $related |
+  append . }} {{ end }} {{ end }} {{ end }} {{ end }} {{ with first 3 $related
+  }}
+  <section class="related-posts" aria-labelledby="related-posts-title">
+    <h2 id="related-posts-title">Related posts</h2>
+    <ul>
+      {{ range . }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{ with .Description }}
+        <p>{{ . }}</p>
+        {{ else }}
+        <p>{{ .Summary | plainify | htmlUnescape | truncate 120 }}</p>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <footer class="article-footer">
+    {{ with .GetTerms "categories" }}
+    <div class="article-categories">
+      <span>Categories:</span>
+      {{ range . }}
+      <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{ end }}
+    </div>
+    {{ end }} {{ with .GetTerms "tags" }}
+    <div class="article-tags">
+      {{ range . }}
+      <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    <nav class="article-navigation" aria-label="Article navigation">
+      {{ with .PrevInSection }}
+      <a href="{{ .RelPermalink }}">
+        <span>← Previous article</span>
+        <strong>{{ .LinkTitle }}</strong>
+      </a>
+      {{ end }} {{ with .NextInSection }}
+      <a href="{{ .RelPermalink }}">
+        <span>Next article →</span>
+        <strong>{{ .LinkTitle }}</strong>
+      </a>
+      {{ end }}
+    </nav>
+
+    <a href="{{ `posts/` | relURL }}">← Back to blog</a>
+  </footer>
+</article>
+{{ end }}

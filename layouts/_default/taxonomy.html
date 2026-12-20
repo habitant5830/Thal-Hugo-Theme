@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="taxonomy-page">
+  <header class="page-heading">
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <div class="post-list">
+    {{ range .Pages.ByDate.Reverse }}
+      <article class="post-entry">
+        <h2>
+          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        </h2>
+
+        <div class="post-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">
+            {{ .Date.Format "January 2, 2006" }}
+          </time>
+          <span>{{ .ReadingTime }} min read</span>
+        </div>
+
+        <p>{{ .Summary }}</p>
+      </article>
+    {{ else }}
+      <p>No articles found.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

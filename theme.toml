@@ -1,0 +1,11 @@
+name = "Thal"
+license = "MIT"
+licenselink = "https://opensource.org/license/mit"
+description = "A simple, lightweight Hugo theme for personal websites and blogs."
+homepage = "https://github.com/habitant5830/thal"
+tags = ["blog", "personal", "minimal", "responsive"]
+features = ["blog", "dark mode", "responsive"]
+min_version = "0.131.0"
+
+[author]
+  name = "habitant5830"

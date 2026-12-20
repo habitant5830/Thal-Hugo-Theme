@@ -1,0 +1,11 @@
+<figure class="article-figure">
+  <img
+    src="{{ .Get `src` }}"
+    alt="{{ .Get `alt` | default `` }}"
+    loading="lazy"
+    decoding="async"
+  />
+  {{ with .Get "caption" }}
+  <figcaption>{{ . }}</figcaption>
+  {{ end }}
+</figure>
